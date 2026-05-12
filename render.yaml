@@ -1,8 +1,6 @@
 services:
   - type: web
     name: audio-duration-api
-    runtime: node
+    runtime: docker
     plan: free
-    buildCommand: npm install
-    startCommand: npm start
     autoDeploy: true
