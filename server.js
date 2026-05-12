@@ -4,6 +4,7 @@ const ffprobe = require("ffprobe-static");
 
 const app = express();
 app.use(express.json({ limit: "1mb" }));
+const ffprobePath = process.env.RENDER ? "ffprobe" : ffprobe.path;
 
 app.get("/", (req, res) => {
   res.json({
@@ -23,7 +24,7 @@ function isValidHttpUrl(value) {
 function getAudioDuration(url) {
   return new Promise((resolve, reject) => {
     execFile(
-      ffprobe.path,
+      ffprobePath,
       [
         "-v", "error",
         "-show_entries", "format=duration",
